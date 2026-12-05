@@ -69,4 +69,6 @@ for sample_size in (len(sample_mg), 12):
     print(sample_size, f"{combined_mg / 1000:.6f} g", f"{expanded_mg / 1000:.6f} g")
 ```
 
+接着用公开实测的载荷与挠度数据，按载荷整组留出读数，对比直线和二次校准曲线。[同一载荷测两次，怎样留出校准数据？](pontius-load-cell-calibration.md)
+
 [理科和数学练习记录](../obsidian/starter-note.md)
