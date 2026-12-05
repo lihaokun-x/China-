@@ -77,4 +77,6 @@ for values in ("50.13 50.11 50.12", "100.14 100.13 100.12", "73.46 73.47 73.48")
     print(f"{average:.2f} {average - offset:.2f}")
 ```
 
+接着用这两组重复读数和预先给出的载荷条件计算不确定度。[从零点修正到不确定度预算](balance-uncertainty-budget.md)
+
 [理科和数学练习记录](../obsidian/starter-note.md)

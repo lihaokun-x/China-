@@ -11,7 +11,9 @@
 4. 对同一批零件比较两种报警阈值，记下选中的规则、代价和漏报率上限，再用另一批数据验收。[两种报警阈值，怎样用独立批次来检验？](examples/threshold-holdout-validation.md)
 5. 用二项分布比较两个同样漏报 27% 的样本，检验在固定工况下证据有多强。[同样漏报 27%，证据有多强？](examples/binomial-miss-rate.md)
 6. 在取样前根据误判上限与目标功效，算出所需缺陷件数和临界漏报次数。[抽多少缺陷件，才能检出漏报率升高？](examples/binomial-test-design.md)
-7. 用重复称量计算散布和零点偏移，再用留出的砝码检查修正。[秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md)
+7. 比较两组零漏报的试验，反推漏报率的单侧上限和最低计划样本量。[零次漏报，能支持多低的漏报率？](examples/binomial-zero-event-limit.md)
+8. 用重复称量计算散布和零点偏移，再用留出的砝码检查修正。[秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md)
+9. 把均值的波动、共用的零点估计和载荷响应放入同一份不确定度预算。[从零点修正到不确定度预算](examples/balance-uncertainty-budget.md)
 
 做题时记录条件、推导和检验结果。复盘时注明每个比率的分母，并用未参与建模的数据检验新预测。[理科和数学练习记录](obsidian/starter-note.md)
 
