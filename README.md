@@ -10,6 +10,8 @@
 3. 用一批模拟质检数据列出四格表，计算报警后有缺陷的概率，再改变整体缺陷率，用计数与贝叶斯公式互查。[报警后，零件有缺陷的概率是多少？](examples/conditional-probability-alarm.md)
 4. 对同一批零件比较两种报警阈值，记下选中的规则、代价和漏报率上限，再用另一批数据验收。[两种报警阈值，怎样用独立批次来检验？](examples/threshold-holdout-validation.md)
 5. 用二项分布比较两个同样漏报 27% 的样本，检验在固定工况下证据有多强。[同样漏报 27%，证据有多强？](examples/binomial-miss-rate.md)
+6. 在取样前根据误判上限与目标功效，算出所需缺陷件数和临界漏报次数。[抽多少缺陷件，才能检出漏报率升高？](examples/binomial-test-design.md)
+7. 用重复称量计算散布和零点偏移，再用留出的砝码检查修正。[秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md)
 
 做题时记录条件、推导和检验结果。复盘时注明每个比率的分母，并用未参与建模的数据检验新预测。[理科和数学练习记录](obsidian/starter-note.md)
 
