@@ -16,6 +16,7 @@
 9. 用重复称量计算散布和零点偏移，再用留出的砝码检查修正。[秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md)
 10. 把均值的波动、共用的零点估计和载荷响应放入同一份不确定度预算。[从零点修正到不确定度预算](examples/balance-uncertainty-budget.md)
 11. 用 NIST 的载荷校准实测数据拟合两条曲线，按载荷整组留出两次读数，再复算预测与反查误差。[同一载荷测两次，怎样留出校准数据？](examples/pontius-load-cell-calibration.md)
+12. 在同一批缺陷件上比较两套已固定的报警规则，按件配对，复算漏报率差与精确检验。[同一批缺陷件，怎样比较两套报警规则？](examples/paired-alarm-comparison.md)
 
 做题时记录条件、推导和检验结果。复盘时注明每个比率的分母，并用未参与建模的数据检验新预测。[理科和数学练习记录](obsidian/starter-note.md)
 
