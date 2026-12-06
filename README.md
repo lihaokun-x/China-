@@ -17,6 +17,7 @@
 10. 把均值的波动、共用的零点估计和载荷响应放入同一份不确定度预算。[从零点修正到不确定度预算](examples/balance-uncertainty-budget.md)
 11. 用 NIST 的载荷校准实测数据拟合两条曲线，按载荷整组留出两次读数，再复算预测与反查误差。[同一载荷测两次，怎样留出校准数据？](examples/pontius-load-cell-calibration.md)
 12. 在同一批缺陷件上比较两套已固定的报警规则，按件配对，复算漏报率差与精确检验。[同一批缺陷件，怎样比较两套报警规则？](examples/paired-alarm-comparison.md)
+13. 将漏报上限与复检预算一起用于验收，复算缺陷率变化时哪项条件会先触线。[漏报更少，哪套报警规则可以验收？](examples/alarm-decision-cost.md)
 
 做题时记录条件、推导和检验结果。复盘时注明每个比率的分母，并用未参与建模的数据检验新预测。[理科和数学练习记录](obsidian/starter-note.md)
 

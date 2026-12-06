@@ -82,3 +82,5 @@ for name, both_miss, only_a, only_b, both_alarm in tables:
 ```
 
 把准备上线的判断写在另一栏。本题只抽缺陷件，比较的是漏报。要估计误报，需要对参考检验确认为无缺陷的件另做配对比较。要判断复检总量或代价，还需记录缺陷率和各类错误的代价。若若干零件共用批次或设备状态，也要核查独立单位是否应按组定义。[独立批次与阈值验收](threshold-holdout-validation.md) · [分组零漏报](binomial-clustered-zero-event-limit.md) · [理科和数学练习记录](../obsidian/starter-note.md)
+
+下一题补上一组无缺陷件，分别核对漏报上限和预算，再看生产缺陷率变化后验收会不会改变。[报警规则的验收决策](alarm-decision-cost.md)
