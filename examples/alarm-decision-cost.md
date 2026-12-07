@@ -58,6 +58,15 @@ $$
 
 令两条成本曲线相等，排序在 $\pi=4/85\approx4.7059\%$ 时改变。对 B 的预算单独求解，$C_B(\pi)\leq0.15$ 相当于 $\pi\leq7/191\approx3.6649\%$。按题设点估计，排序交点出现在 B 已超预算的区间。若最新生产记录只能支持 $\pi$ 在 2% 至 6% 之间，把上端 6% 代入即可看出，预算结论仍需缩小缺陷率范围或降低成本才能通过。
 
+## 变式｜手头样本离两道门槛还有多远？
+
+固定部署缺陷率为 2%，每层样本量和验收门槛也保持原设定。分别改动 B 在一个层内的计数，检查哪一项会触线。
+
+1. **漏报只多一件。** 假设复核发现，原 100 个缺陷件中还少记了 B 的一次漏报。以 20% 代入二项左尾，计数为 11 时概率约 1.2575%，为 12 时约 2.5329%。概率随漏报计数增加，因此 **11 件是最多允许值**。若应记 12 件，观察比例仍只有 12%，但单侧上限已经超过 20%。在误报数仍为 80 时，预计成本为 1,200 点，预算仍通过。
+2. **误报最多能增加多少。** 固定 B 在缺陷件中漏报 11 件。在每万件的 200 个缺陷件中，预计复检和漏报损失合计为 $200(1+9\times0.11)=398$ 点。预算剩 1,102 点给 9,800 个无缺陷件，误报率的预算边界是 $1102/9800\approx 11.2449\%$。换回无缺陷验收层的 1,000 件，112 次误报对应 1,495.6 点，可以通过。113 次对应 1,505.4 点，超过预算。原计数是 80 次，所以还有 32 次的点估计余量。
+
+两种变式各自固定另一层的计数。若复核同时改变两个计数，按新数据重算两道门槛。这里的余量也用于提示哪一层的记录更值得先回查，预算一项仍按样本比例作点估计。
+
 ## 用 Python 复算
 
 代码用浮点二分显示精确二项上限。通过判断用分数计算 20% 门槛处的尾概率，预算与边界也用精确分数，避免把四舍五入后的数字当作判定依据。
@@ -120,6 +129,20 @@ tie = (intercepts[1] - intercepts[0]) / (slopes[0] - slopes[1])
 budget_edge = (Fraction(budget, batch_size) - intercepts[1]) / slopes[1]
 print(f"成本排序交点 {tie}，约 {float(tie):.4%}")
 print(f"B 的预算边界 {budget_edge}，约 {float(budget_edge):.4%}")
+
+observed_misses = miss_count[1]
+for x in (observed_misses, observed_misses + 1):
+    tail = lower_tail(x, sum(miss_pairs), miss_cap)
+    print(f"B 漏报 {x} 件，门槛处左尾 {float(tail):.4%}")
+
+deployed_defects = batch_size * Fraction(2, 100)
+deployed_normal = batch_size - deployed_defects
+defect_cost = deployed_defects * (1 + (miss_cost - 1) * miss_rates[1])
+normal_sample = sum(false_pairs)
+false_alarm_cap = (budget - defect_cost) * normal_sample // deployed_normal
+for x in (false_alarm_cap, false_alarm_cap + 1):
+    cost = defect_cost + deployed_normal * Fraction(x, normal_sample)
+    print(f"B 误报 {x} 件，预计成本 {float(cost):.1f} 点")
 ```
 
 ```text
@@ -129,6 +152,10 @@ B 漏报上限 18.8301%，通过
 缺陷率 6%，A 2056 点，B 1946 点，暂停
 成本排序交点 4/85，约 4.7059%
 B 的预算边界 7/191，约 3.6649%
+B 漏报 11 件，门槛处左尾 1.2575%
+B 漏报 12 件，门槛处左尾 2.5329%
+B 误报 112 件，预计成本 1495.6 点
+B 误报 113 件，预计成本 1505.4 点
 ```
 
 试用记录保留分层样本数、参考标签、两规则输出、生产缺陷率取数时段及实际复检代价。漏报的置信上限依赖缺陷件独立和工况稳定，预算列是按三个估计量计算的预计值。若缺陷类型构成、复检能力或同组零件的依赖关系发生变化，先核对模型条件再复算。若据本批调整规则或验收限值，另留新批验收。[独立批次与阈值验收](threshold-holdout-validation.md) · [组内关联的处理](binomial-clustered-zero-event-limit.md) · [理科和数学练习记录](../obsidian/starter-note.md)
