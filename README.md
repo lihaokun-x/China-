@@ -1,32 +1,59 @@
 # China-
+
 理科和数学
 
-从可复算的小例题开始，练习把题目条件写成数学模型，再用数据、单位和边界条件检查结果。
+从可复算的小例题开始，练习把题目条件写成数学模型，再用数据、单位和边界条件检查结果。例题可直接在 GitHub 或任意 Markdown 编辑器中阅读。[理科和数学练习记录](obsidian/starter-note.md)
+
+## 第一次练习
+
+1. 用第 2 秒和第 8 秒的两组位置数据写出匀速模型，再用模型预测第 5 秒的位置。先算一遍自己的结果，再打开解答。[用两点建立匀速模型](examples/constant-speed-model.md)
+2. 记录一条完整的检验结果。第 5 秒预测为 3.30 m，观测为 3.40 m，绝对差 0.10 m，符合题设的 0.15 m 容差。再用第 6 秒的两种观测复核容差边界。[匀速模型的变式练习](examples/constant-speed-model.md)
+3. 把所用数据、推导、验收标准和结果填入练习记录。若根据一次检验修改了模型，为更新后的预测再找一组独立观测。[理科和数学练习记录](obsidian/starter-note.md)
 
 ## 学习路径
 
-1. 先根据两组位置数据列出匀速模型，再用独立数据检验。变式会检查误差恰好等于容差时怎么判断，进阶题会比较两个模型在不同观测下的结果。[用两点建立匀速模型](examples/constant-speed-model.md)
-2. 用两张模拟打印价目表写出分段函数，反推预算能打多少页，再找两种方案交替便宜的边界。[分段计费练习](examples/piecewise-printing-cost.md)
-3. 用一批模拟质检数据列出四格表，计算报警后有缺陷的概率，再改变整体缺陷率，用计数与贝叶斯公式互查。[报警后，零件有缺陷的概率是多少？](examples/conditional-probability-alarm.md)
-4. 对同一批零件比较两种报警阈值，记下选中的规则、代价和漏报率上限，再用另一批数据验收。[两种报警阈值，怎样用独立批次来检验？](examples/threshold-holdout-validation.md)
-5. 用二项分布比较两个同样漏报 27% 的样本，检验在固定工况下证据有多强。[同样漏报 27%，证据有多强？](examples/binomial-miss-rate.md)
-6. 在取样前根据误判上限与目标功效，算出所需缺陷件数和临界漏报次数。[抽多少缺陷件，才能检出漏报率升高？](examples/binomial-test-design.md)
-7. 比较两组零漏报的试验，反推漏报率的单侧上限和最低计划样本量。[零次漏报，能支持多低的漏报率？](examples/binomial-zero-event-limit.md)
-8. 核对同组缺陷件怎样共用报警状态，再按独立组复算零漏报的上限和下轮抽样量。[60 件零漏报，为什么只能按 6 组计算？](examples/binomial-clustered-zero-event-limit.md)
-9. 用重复称量计算散布和零点偏移，再用留出的砝码检查修正。[秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md)
-10. 把均值的波动、共用的零点估计和载荷响应放入同一份不确定度预算。[从零点修正到不确定度预算](examples/balance-uncertainty-budget.md)
-11. 用 NIST 的载荷校准实测数据拟合两条曲线，按载荷整组留出两次读数，再复算预测与反查误差。[同一载荷测两次，怎样留出校准数据？](examples/pontius-load-cell-calibration.md)
-12. 在同一批缺陷件上比较两套已固定的报警规则，按件配对，复算漏报率差与精确检验。[同一批缺陷件，怎样比较两套报警规则？](examples/paired-alarm-comparison.md)
-13. 将漏报上限与复检预算一起用于验收，复算缺陷率变化时哪项条件会先触线。[漏报更少，哪套报警规则可以验收？](examples/alarm-decision-cost.md)
+### 建模与边界
 
-做题时记录条件、推导和检验结果。复盘时注明每个比率的分母，并用未参与建模的数据检验新预测。[理科和数学练习记录](obsidian/starter-note.md)
+| 练习目标 | 例题 |
+| --- | --- |
+| 用两点估计速度，保留观测检验预测，再比较容差边界。 | [用两点建立匀速模型](examples/constant-speed-model.md) |
+| 把价目表写成分段函数，反推预算可买的页数，再以相邻整数页复核两次价格排序变化。 | [按页计费，哪种打印方案更便宜？](examples/piecewise-printing-cost.md) |
+
+### 质检、抽样与验收
+
+| 我要回答的问题 | 练习 |
+| --- | --- |
+| 已知报警，怎么计算这件物品有缺陷的概率？ | [从四格表核对条件概率的分母](examples/conditional-probability-alarm.md) |
+| 已选定报警阈值，换一批数据后还符合验收条件吗？ | [先在开发批选阈值，再用独立批验收](examples/threshold-holdout-validation.md) |
+| 已经拿到漏报计数，证据是否支持固定工况下的漏报率高于 25%？ | [同样漏报 27%，证据有多强？](examples/binomial-miss-rate.md) |
+| 尚未抽样，多少缺陷件能在误判率限制下达到目标功效？ | [按显著性水平和功效设计样本量](examples/binomial-test-design.md) |
+| 一次也没漏报，仍然可能有多高的漏报率？ | [用零漏报反推单侧置信上限](examples/binomial-zero-event-limit.md) |
+| 组内零件共用报警状态时，计算应按件还是按组？ | [对照 60 件和 6 个独立组的上限](examples/binomial-clustered-zero-event-limit.md) |
+| 同一件分别用两套规则检测，怎样比较漏报率？ | [依据不一致的配对结果做精确检验](examples/paired-alarm-comparison.md) |
+| 漏报上限和预算必须同时达标，哪套已锁定的规则可以验收？ | [在不同部署缺陷率下核算验收条件](examples/alarm-decision-cost.md) |
+
+先学四格表和独立批验收，再按问题选择检验、样本量规划或置信上限。比较复用同一批样本的两套规则时，在记录里注明逐件配对关系。报告漏报上限时，写出独立抽样单位以及采用的单侧置信水平。[理科和数学练习记录](obsidian/starter-note.md)
+
+### 测量与校准
+
+| 练习目标 | 例题 |
+| --- | --- |
+| 用空盘重复称量估计零点，用留出的砝码检查修正。 | [秤每次的读数很接近，为什么还要检查零点？](examples/balance-repeatability-zero-offset.md) |
+| 用读数波动、共用零点估计和载荷响应计算合成不确定度。 | [从零点修正到不确定度预算](examples/balance-uncertainty-budget.md) |
+| 按载荷整组留出测量，比较两条校准曲线，再从挠度反查载荷。 | [用 NIST Pontius 实测数据练习校准](examples/pontius-load-cell-calibration.md) |
+
+## 复算与记录
+
+- **手算。** 保留原始数据、单位和每个比例的分母。遇到阈值时，用原始计数或未舍入的数值判断，再按所需精度报告结果。
+- **Python。** 将例题的 `python` 代码块复制到 `recalculate.py`，在该目录运行 `python3 recalculate.py`，将输出对照正文或末尾的示例输出。代码使用 Python 3.8 及以上版本的标准库，所需数据放在代码里。可以先复算 200 件和 2,000 件两个样本的二项右尾概率。[同样漏报 27%，证据有多强？](examples/binomial-miss-rate.md)
+- **资料溯源。** 匀速、打印计费、质检和称量例题使用题设模拟数据或规则。Pontius 校准题用 NIST 实测数据的子集，题内提供原始数据链接、记录序号、取样规则和保留的小数位。[Pontius 数据与留出规则](examples/pontius-load-cell-calibration.md)
 
 ## 在 Obsidian 中使用
 
-1. 打开练习记录的 GitHub 文件页，下载原始 `.md` 文件。[理科和数学练习记录](obsidian/starter-note.md)
-2. 将文件放入 Obsidian 知识库的笔记目录，打开并按题目重命名。已有本地笔记目录时，可以直接把该文件夹作为知识库打开。[Obsidian 知识库帮助](https://help.obsidian.md/Files+and+folders/Manage+vaults)
-3. 在顶部属性填写标题、日期和进度，在正文记录题目来源与检验结果。下次练习可以继续复制空白记录。
+1. 在 GitHub 打开练习记录，下载原始 `.md` 文件。若从 Pull Request 进入，请在它的来源分支浏览文件。[理科和数学练习记录](obsidian/starter-note.md)
+2. 把文件放入知识库。若还要一起读例题，可在同一分支的页面选择 **Code → Download ZIP**，解压后把 `examples/` 和 `obsidian/` 两个目录并排放在知识库中，以保留相对链接。[Obsidian 知识库帮助](https://help.obsidian.md/Files+and+folders/Manage+vaults)
+3. 为每道题复制一份空白记录，按题目重命名并填写标题、日期和进度。正文保留题源、建模数据、检验数据、判断标准和适用范围。
 
-如果要一起读这些例题，把 `examples/` 和 `obsidian/` 两个目录放在知识库的同一个目录下，保留例题与练习记录之间的链接。
+## 新增例题
 
-新增例题时，请注明数据是实测、模拟或来自可定位的资料，并给出可复核的推导与检验。
+把题目放在 `examples/` 中，在题内注明数据是实测、模拟或来自可定位的资料。提供题设、可复核的推导和一次边界或留出检验，再在上方最合适的学习路径中添加链接。若附复算代码，记录运行所需的环境和可对照的输出。

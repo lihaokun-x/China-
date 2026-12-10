@@ -54,6 +54,17 @@ $$
 
 三个留出档都位于拟合载荷的最小值和最大值之间，所以结果支持本题的区间内模型比较。这里两轮原始测量都按载荷递增，手册指出这种次序难以辨认时间漂移。若根据这三档选择二次式，评估选定曲线在新测量中的表现可以再安排独立测量，并把载荷顺序和测量时间记录下来。[NIST 手册 §4.6.1.1 的采集过程](https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd611.htm)
 
+## 变式｜换一轮读数，模型比较会怎样？
+
+保持四个拟合载荷档和三个留出载荷档。先用第一轮在拟合档的四条读数估计两条曲线，再预测第二轮在留出档的三条读数。交换两轮后复算。每行用三个原表挠度单位的绝对误差取平均，分母为 3。这样同时保留了轮次差异和未见载荷条件。
+
+| 拟合轮 → 留出轮 | 直线的平均绝对误差 | 二次式的平均绝对误差 |
+| --- | ---: | ---: |
+| 第一轮 → 第二轮 | 0.001733333 | 0.000254583 |
+| 第二轮 → 第一轮 | 0.001378333 | 0.000167167 |
+
+每种轮次划分下，二次式在这三个区间内载荷档的误差都较小。左、右两列应在同一行比较。上一节用的是每档两次读数的均值，这里检验的是另一轮的单次读数。这是同一份数据内的敏感性检查。要进一步检验时间漂移，可以打乱或交错下一轮的载荷顺序，并记录实际测量时间。[NIST 手册的测量顺序说明](https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd611.htm)
+
 ## 变式｜从挠度反查载荷
 
 把留出表中 1.09150 这条单次读数代入 $\hat y(z)=1.09150$。在本题的拟合范围 $-3\le z\le 3$ 内，两式都单调递增，可以用二分法反查，再用 $x=1500000+450000z$ 换回载荷。直线反查约为 **1504245**，二次式反查约为 **1499933**，可与该次记录的已知载荷 1500000 对照。这里算的是点估计。要给未知载荷附上区间，NIST 的示例从挠度的预测区间反推载荷范围。[NIST 手册 §4.6.1.10 的反向校准](https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd61a.htm)
@@ -67,6 +78,13 @@ from statistics import mean
 def predict(z, coefficients):
     intercept, slope, curvature = coefficients
     return intercept + slope * z + curvature * z ** 2
+
+
+def fit_models(fit_rows):
+    a = mean(y for _, y in fit_rows)
+    b = sum(z * y for z, y in fit_rows) / 20
+    c = sum((z ** 2 - 5) * y for z, y in fit_rows) / 64
+    return {"直线": (a, b, 0.0), "二次式": (a - 5 * c, b, c)}
 
 
 data = [
@@ -83,12 +101,7 @@ groups = [((load - 1_500_000) / 450_000, (first, second))
 fit = [(z, mean(readings)) for z, readings in groups[::2]]
 holdout = groups[1::2]
 
-a = mean(y for _, y in fit)
-b = sum(z * y for z, y in fit) / 20
-c = sum((z ** 2 - 5) * y for z, y in fit) / 64
-models = {"直线": (a, b, 0.0), "二次式": (a - 5 * c, b, c)}
-
-for name, coefficients in models.items():
+for name, coefficients in fit_models(fit).items():
     group_errors, reading_errors = [], []
     for z, readings in holdout:
         predicted = predict(z, coefficients)
@@ -108,6 +121,15 @@ for name, coefficients in models.items():
             high = midpoint
     estimated_load = 1_500_000 + 450_000 * (low + high) / 2
     print("反查载荷", f"{estimated_load:.0f}")
+
+for train_sweep, test_sweep in ((0, 1), (1, 0)):
+    sweep_fit = [(z, readings[train_sweep]) for z, readings in groups[::2]]
+    for name, coefficients in fit_models(sweep_fit).items():
+        error = mean(
+            abs(readings[test_sweep] - predict(z, coefficients))
+            for z, readings in holdout
+        )
+        print(f"第 {train_sweep + 1} 轮拟合 → 第 {test_sweep + 1} 轮留出", name, f"{error:.9f}")
 ```
 
 [理科和数学练习记录](../obsidian/starter-note.md)
